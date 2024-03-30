@@ -14,6 +14,14 @@ public class TestCharacterTest {
     }
 
     @Test
+    void testBasicGenerationShortcut() {
+        Character value = TestCharacter.getValue();
+
+        assertThat(value).isNotNull();
+        assertThat(value).isInstanceOf(Character.class);
+    }
+
+    @Test
     void testWithAllCharacters() {
         Character value = TestCharacter.with().allCharacters().get();
 

@@ -13,6 +13,12 @@ public class TestBooleanTest {
     }
 
     @Test
+    void testBasicGenerationShortcut() {
+        Boolean value = TestBoolean.getValue();
+        assertThat(value).isIn(true, false);
+    }
+
+    @Test
     void testCannotSetInvalidChanceOfTrue() {
         assertThatThrownBy(() -> TestBoolean.with().chanceOfTrue(1000f).get())
                 .isInstanceOf(IllegalArgumentException.class);

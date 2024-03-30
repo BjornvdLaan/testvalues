@@ -11,14 +11,6 @@ public class TestInteger extends SingleTestValue<Integer> {
         this.configuration = configuration;
     }
 
-    public static TestInteger with() {
-        return TestInteger.with(TestValueConfiguration.defaultConfiguration());
-    }
-
-    public static TestInteger with(TestValueConfiguration configuration) {
-        return new TestInteger(configuration);
-    }
-
     @Override
     public Integer get() {
         return configuration.sourceOfRandomness().nextInt(lowerBound, upperBound);
@@ -42,5 +34,17 @@ public class TestInteger extends SingleTestValue<Integer> {
         } else {
             throw new IllegalArgumentException();
         }
+    }
+
+    public static TestInteger with() {
+        return TestInteger.with(TestValueConfiguration.defaultConfiguration());
+    }
+
+    public static TestInteger with(TestValueConfiguration configuration) {
+        return new TestInteger(configuration);
+    }
+
+    public static Integer getValue() {
+        return TestInteger.with().get();
     }
 }

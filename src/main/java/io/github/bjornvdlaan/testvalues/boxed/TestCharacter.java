@@ -48,4 +48,8 @@ public class TestCharacter extends SingleTestValue<Character> {
     public static TestCharacter with(TestValueConfiguration configuration) {
         return new TestCharacter(configuration);
     }
+
+    public static Character getValue() {
+        return TestCharacter.with().get();
+    }
 }

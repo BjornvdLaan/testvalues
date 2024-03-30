@@ -18,6 +18,10 @@ public class TestBoolean extends SingleTestValue<Boolean> {
         return new TestBoolean(configuration);
     }
 
+    public static Boolean getValue() {
+        return TestBoolean.with().get();
+    }
+
     @Override
     public Boolean get() {
         return configuration.sourceOfRandomness().nextFloat(0.0f, 1.0f) <= chanceOfTrue;

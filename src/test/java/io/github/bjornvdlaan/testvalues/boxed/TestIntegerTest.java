@@ -13,6 +13,12 @@ public class TestIntegerTest {
     }
 
     @Test
+    void testBasicGenerationShortcut() {
+        Integer value = TestInteger.getValue();
+        assertThat(value).isBetween(Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    @Test
     void testLowerBoundMustBeLowerThanUpperBound() {
         assertThatThrownBy(() -> TestInteger.with().between(10, -10).get())
                 .isInstanceOf(IllegalArgumentException.class);
