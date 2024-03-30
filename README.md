@@ -10,8 +10,8 @@ public class MealOrderServiceTest {
     @Test
     void testMealOrderCanBePlaced() {
         // given
-        Meal tomatoSoup = new Meal("Tomato Soup", 100, true);
-        Person person = new Person("John Doe", "john@example.com", 25);
+        Meal tomatoSoup = new Meal("Tomato Soup", 100);
+        Person person = new Person("John Doe", "john@example.com");
 
         // when
         MealOrderService service = new MealOrderService();
@@ -24,15 +24,16 @@ public class MealOrderServiceTest {
 ```
 
 **TestValues** is a testing utility that gives you new values at every test run. It replaces all concrete values
-in your test.
+in your test. Instead of picking concrete values, you define constraints. The name should use only alphabetic characters
+and a person's age must be realistic.
 
 ```java
 public class MealOrderServiceTest {
     @Test
     void testMealOrderCanBePlaced() {
         // given
-        Meal tomatoSoup = new Meal(TestString.get(), TestInteger.get(), TestBoolean.get());
-        Person person = new Person(TestString.get(), TestString.get(), TestInteger.get());
+        Meal tomatoSoup = new Meal(TestString.getValue(), TestInteger.with().between(10, 54));
+        Person person = new Person(TestString.with().onlyAlphabetic, TestString.with().emailAddress());
 
         // when
         MealOrderService service = new MealOrderService();
@@ -43,5 +44,35 @@ public class MealOrderServiceTest {
     }
 }
 ```
+
+The TestValues library gives you the primary data types out of the box. You can create test values for your own
+classes by putting other test values together. It's like lego bricks.
+
+```
+// Compose a Person test value from String and Integer.
+TestValue<Person> personTestValue =
+        TestValueComposer.compose(
+                TestString.with().onlyAlphabetic,
+                TestInteger.with().between(18, 102),
+                (name, age) -> new Person(name.get() + " " + name.get(), age.get())
+        );
+
+Person customer = personTestValue.get();
+Person shopOwner = personTestValue.get();
+
+// Then compose a List of Person test value from the Person test value.
+TestValue<List<Person>> personListTestValue = TestList.of(personTestValue).ofSize(5);
+
+// Also compose a Group test value using List of Person and String.
+TestValue<Group> groupTestValue =
+        TestValueComposer.compose(
+                TestString.with().onlyAlphabetic,
+                personListTestValue,
+                (groupName, members) -> new Group(groupName.get(), members.get())
+        );
+```
+
+You can also create a test value by implementing the `SingleTestValue` or `CollectionTestValue` interface to reuse
+it across multiple test classes.
 
 Decouple your tests from fixed test values today. For a more robust test suite!
