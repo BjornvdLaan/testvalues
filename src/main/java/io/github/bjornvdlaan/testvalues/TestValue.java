@@ -1,7 +1,7 @@
 package io.github.bjornvdlaan.testvalues;
 
-public interface TestValueGenerator<T> {
+public interface TestValue<T> {
     T get();
 
-    void setConfiguration(TestValueConfiguration configuration);
+    TestValue<T> withConfiguration(TestValueConfiguration configuration);
 }

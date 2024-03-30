@@ -6,13 +6,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class InlineComposedTestValueTest {
+public class TestValueComposerTest {
     @Test
     void testComposeTwoTestValues() {
         TestValue<DollarAmount> dollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.withDefault(),
-                        TestInteger.withDefault(),
+                        TestInteger.with(),
+                        TestInteger.with(),
                         (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
                 );
 
@@ -29,9 +29,9 @@ public class InlineComposedTestValueTest {
     void testComposeThreeTestValues() {
         TestValue<DollarAmount> dollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.withDefault(),
-                        TestInteger.withDefault(),
-                        TestInteger.withDefault(),
+                        TestInteger.with(),
+                        TestInteger.with(),
+                        TestInteger.with(),
                         (a, b, c) -> new DollarAmount(a.get() + b.get(), b.get() + c.get())
                 );
 
@@ -52,14 +52,14 @@ public class InlineComposedTestValueTest {
     void testComposeMultiLevelTestValue() {
         TestValue<DollarAmount> firstDollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.withDefault(),
-                        TestInteger.withDefault(),
+                        TestInteger.with(),
+                        TestInteger.with(),
                         (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
                 );
         TestValue<DollarAmount> secondDollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.withDefault(),
-                        TestInteger.withDefault(),
+                        TestInteger.with(),
+                        TestInteger.with(),
                         (a, b) -> new DollarAmount(b.get(), a.get())
                 );
 

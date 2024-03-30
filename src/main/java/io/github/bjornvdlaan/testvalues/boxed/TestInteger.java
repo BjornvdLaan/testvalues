@@ -1,22 +1,22 @@
 package io.github.bjornvdlaan.testvalues.boxed;
 
-import io.github.bjornvdlaan.testvalues.TestSingleValueGenerator;
+import io.github.bjornvdlaan.testvalues.SingleTestValue;
 import io.github.bjornvdlaan.testvalues.TestValueConfiguration;
 
-public class IntValueGenerator extends TestSingleValueGenerator<Integer> {
+public class TestInteger extends SingleTestValue<Integer> {
     private int lowerBound = Integer.MIN_VALUE;
     private int upperBound = Integer.MAX_VALUE;
 
-    private IntValueGenerator(TestValueConfiguration configuration) {
+    private TestInteger(TestValueConfiguration configuration) {
         this.configuration = configuration;
     }
 
-    public static IntValueGenerator with() {
-        return new IntValueGenerator(TestValueConfiguration.getDefaultConfiguration());
+    public static TestInteger with() {
+        return TestInteger.with(TestValueConfiguration.defaultConfiguration());
     }
 
-    public static IntValueGenerator withDefault() {
-        return IntValueGenerator.with();
+    public static TestInteger with(TestValueConfiguration configuration) {
+        return new TestInteger(configuration);
     }
 
     @Override
@@ -24,17 +24,17 @@ public class IntValueGenerator extends TestSingleValueGenerator<Integer> {
         return configuration.sourceOfRandomness().nextInt(lowerBound, upperBound);
     }
 
-    public IntValueGenerator lowerBound(int lowerBound) {
+    public TestInteger lowerBound(int lowerBound) {
         this.lowerBound = lowerBound;
         return this;
     }
 
-    public IntValueGenerator upperBound(int upperBound) {
+    public TestInteger upperBound(int upperBound) {
         this.upperBound = upperBound;
         return this;
     }
 
-    public IntValueGenerator between(int lowerBound, int upperBound) {
+    public TestInteger between(int lowerBound, int upperBound) {
         if (lowerBound <= upperBound) {
             this.lowerBound = lowerBound;
             this.upperBound = upperBound;

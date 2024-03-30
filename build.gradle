@@ -2,7 +2,7 @@ plugins {
     id 'java'
 }
 
-group = 'nl.bjornvanderlaan'
+group = 'io.github.bjornvdlaan.testvalues'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -12,6 +12,7 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.9.1')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.assertj:assertj-core:3.25.1'
 }
 
 test {
