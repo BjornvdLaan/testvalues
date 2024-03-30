@@ -1,6 +1,6 @@
 # TestValues: Stop bugging John Doe!
 We put great effort into our unit tests, aiming to test as much functionality and edge cases as we can think of.
-However, we typically don't spend as much effort on the values we test with.
+But we typically don't spend as much effort on the values we test with.
 Our user is called John Doe, and he surfs to www.example.com. His phone number is 123456, and that is 
 also his apartment number too. Strings, integers and other data types can have a practically infinite number 
 of possible values. So why do we keep using the same values?
@@ -48,28 +48,34 @@ public class MealOrderServiceTest {
 The TestValues library gives you the primary data types out of the box. You can create test values for your own
 classes by putting other test values together. It's like lego bricks.
 
-```
-// Compose a Person test value from String and Integer.
-TestValue<Person> personTestValue =
-        TestValueComposer.compose(
-                TestString.with().onlyAlphabetic,
-                TestInteger.with().between(18, 102),
-                (name, age) -> new Person(name.get() + " " + name.get(), age.get())
-        );
+```java
+public class MealOrderServiceTest {
+    /**
+     * Helper method to create a new Group.
+     */
+    private static TestValue<Group> createGroup() {
+        // Compose a Person test value from String and Integer.
+        TestValue<Person> personTestValue =
+                TestValueComposer.compose(
+                        TestString.with().onlyAlphabetic,
+                        TestInteger.with().between(18, 102),
+                        (name, age) -> new Person(name.get() + " " + name.get(), age.get())
+                );
 
-Person customer = personTestValue.get();
-Person shopOwner = personTestValue.get();
+        // Then compose a List of Person test value from the Person test value.
+        TestValue<List<Person>> personListTestValue = TestList.of(personTestValue).ofSize(5);
 
-// Then compose a List of Person test value from the Person test value.
-TestValue<List<Person>> personListTestValue = TestList.of(personTestValue).ofSize(5);
-
-// Also compose a Group test value using List of Person and String.
-TestValue<Group> groupTestValue =
-        TestValueComposer.compose(
-                TestString.with().onlyAlphabetic,
-                personListTestValue,
-                (groupName, members) -> new Group(groupName.get(), members.get())
-        );
+        // Also compose a Group test value using List of Person and String.
+        TestValue<Group> groupTestValue =
+                TestValueComposer.compose(
+                        TestString.with().onlyAlphabetic,
+                        personListTestValue,
+                        (groupName, members) -> new Group(groupName.get(), members.get())
+                );
+        
+        return groupTestValue;
+    }
+}
 ```
 
 You can also create a test value by implementing the `SingleTestValue` or `CollectionTestValue` interface to reuse
