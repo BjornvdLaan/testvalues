@@ -1,24 +1,20 @@
-package io.github.bjornvdlaan.testvalues.string;
+package io.github.bjornvdlaan.testvalues.object;
 
-import io.github.bjornvdlaan.testvalues.SingleTestValue;
+import io.github.bjornvdlaan.testvalues.PrimitiveTestValue;
 import io.github.bjornvdlaan.testvalues.TestValueConfiguration;
 
 import java.util.function.IntPredicate;
 import java.util.stream.Collectors;
 
-public class TestString extends SingleTestValue<String> {
+public class TestString implements PrimitiveTestValue<String> {
     private Mode mode = Mode.ALL;
     private int size = 5;
-    private TestString(TestValueConfiguration configuration) {
-        this.configuration = configuration;
+
+    private TestString() {
     }
 
-    public static TestString with() {
-        return TestString.with(TestValueConfiguration.defaultConfiguration());
-    }
-
-    public static TestString with(TestValueConfiguration configuration) {
-        return new TestString(configuration);
+    public static TestString create() {
+        return new TestString();
     }
 
     @Override
@@ -31,7 +27,7 @@ public class TestString extends SingleTestValue<String> {
     }
 
     private String get(char origin, char bound, IntPredicate predicate) {
-        return this.configuration.sourceOfRandomness()
+        return TestValueConfiguration.getConfiguration().sourceOfRandomness()
                 .ints(origin, bound + 1)
                 .filter(predicate)
                 .limit(this.size)

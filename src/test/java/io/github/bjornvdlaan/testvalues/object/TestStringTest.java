@@ -1,4 +1,4 @@
-package io.github.bjornvdlaan.testvalues.string;
+package io.github.bjornvdlaan.testvalues.object;
 
 import org.junit.jupiter.api.Test;
 
@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class TestStringTest {
     @Test
     void testBasicGeneration() {
-        String value = TestString.with().get();
+        String value = TestString.create().get();
 
         assertThat(value).isNotNull();
         assertThat(value).isInstanceOf(String.class);
@@ -15,7 +15,7 @@ public class TestStringTest {
 
     @Test
     void testStringsOfACertainSize() {
-        String value = TestString.with().size(10).get();
+        String value = TestString.create().size(10).get();
 
         assertThat(value).isNotNull();
         assertThat(value).hasSize(10);
@@ -23,7 +23,7 @@ public class TestStringTest {
 
     @Test
     void testAllStrings() {
-        String value = TestString.with()
+        String value = TestString.create()
                 .size(5)
                 .allCharacters()
                 .get();
@@ -33,7 +33,7 @@ public class TestStringTest {
 
     @Test
     void testAlphabeticStrings() {
-        String value = TestString.with()
+        String value = TestString.create()
                 .size(5)
                 .onlyAlphabetic()
                 .get();
@@ -44,7 +44,7 @@ public class TestStringTest {
 
     @Test
     void testAlphanumericStrings() {
-        String value = TestString.with()
+        String value = TestString.create()
                 .size(5)
                 .onlyAlphanumeric()
                 .get();

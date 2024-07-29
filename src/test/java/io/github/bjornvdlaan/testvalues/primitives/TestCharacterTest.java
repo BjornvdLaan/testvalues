@@ -1,4 +1,4 @@
-package io.github.bjornvdlaan.testvalues.boxed;
+package io.github.bjornvdlaan.testvalues.primitives;
 
 import org.junit.jupiter.api.Test;
 
@@ -7,15 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class TestCharacterTest {
     @Test
     void testBasicGeneration() {
-        Character value = TestCharacter.with().get();
-
-        assertThat(value).isNotNull();
-        assertThat(value).isInstanceOf(Character.class);
-    }
-
-    @Test
-    void testBasicGenerationShortcut() {
-        Character value = TestCharacter.getValue();
+        Character value = new TestCharacter().get();
 
         assertThat(value).isNotNull();
         assertThat(value).isInstanceOf(Character.class);
@@ -23,7 +15,7 @@ public class TestCharacterTest {
 
     @Test
     void testWithAllCharacters() {
-        Character value = TestCharacter.with().allCharacters().get();
+        Character value = new TestCharacter().allCharacters().get();
 
         assertThat(value).isNotNull();
         assertThat(value).isInstanceOf(Character.class);
@@ -31,7 +23,7 @@ public class TestCharacterTest {
 
     @Test
     void testOnlyAlphabeticCharacters() {
-        Character value = TestCharacter.with().onlyAlphabetic().get();
+        Character value = new TestCharacter().onlyAlphabetic().get();
 
         assertThat(value).isNotNull();
         assertThat(value).isGreaterThanOrEqualTo('a');

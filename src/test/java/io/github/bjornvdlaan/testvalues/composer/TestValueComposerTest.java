@@ -1,7 +1,7 @@
 package io.github.bjornvdlaan.testvalues.composer;
 
 import io.github.bjornvdlaan.testvalues.TestValue;
-import io.github.bjornvdlaan.testvalues.boxed.TestInteger;
+import io.github.bjornvdlaan.testvalues.primitives.TestPrimitives;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -11,8 +11,8 @@ public class TestValueComposerTest {
     void testComposeTwoTestValues() {
         TestValue<DollarAmount> dollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.with(),
-                        TestInteger.with(),
+                        TestPrimitives.integerBetween(0, 10),
+                        TestPrimitives.integerBetween(2, 12),
                         (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
                 );
 
@@ -23,43 +23,20 @@ public class TestValueComposerTest {
         assertThat(secondAmount).isInstanceOf(DollarAmount.class);
 
         assertThat(firstAmount).isNotSameAs(secondAmount);
-    }
-
-    @Test
-    void testComposeThreeTestValues() {
-        TestValue<DollarAmount> dollarTestValue =
-                TestValueComposer.compose(
-                        TestInteger.with(),
-                        TestInteger.with(),
-                        TestInteger.with(),
-                        (a, b, c) -> new DollarAmount(a.get() + b.get(), b.get() + c.get())
-                );
-
-        DollarAmount firstAmount = dollarTestValue.get();
-        DollarAmount secondAmount = dollarTestValue.get();
-        DollarAmount thirdAmount = dollarTestValue.get();
-
-        assertThat(firstAmount).isInstanceOf(DollarAmount.class);
-        assertThat(secondAmount).isInstanceOf(DollarAmount.class);
-        assertThat(thirdAmount).isInstanceOf(DollarAmount.class);
-
-        assertThat(firstAmount).isNotSameAs(secondAmount);
-        assertThat(firstAmount).isNotSameAs(thirdAmount);
-        assertThat(secondAmount).isNotSameAs(thirdAmount);
     }
 
     @Test
     void testComposeMultiLevelTestValue() {
         TestValue<DollarAmount> firstDollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.with(),
-                        TestInteger.with(),
+                        TestPrimitives.integer(),
+                        TestPrimitives.integer(),
                         (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
                 );
         TestValue<DollarAmount> secondDollarTestValue =
                 TestValueComposer.compose(
-                        TestInteger.with(),
-                        TestInteger.with(),
+                        TestPrimitives.integer(),
+                        TestPrimitives.integer(),
                         (a, b) -> new DollarAmount(b.get(), a.get())
                 );
 
