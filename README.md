@@ -27,6 +27,8 @@ public class MealOrderServiceTest {
 in your test. Instead of picking concrete values, you define constraints. The name should use only alphabetic characters
 and a person's age must be realistic.
 
+By using a new value in our tests on every test run, we show that this functionality does not work for just John Doe.
+
 ```java
 public class MealOrderServiceTest {
     @Test
