@@ -1,19 +1,19 @@
-package io.github.bjornvdlaan.testvalues.object;
+package io.github.bjornvdlaan.testvalues.value;
 
-import io.github.bjornvdlaan.testvalues.PrimitiveTestValue;
+import io.github.bjornvdlaan.testvalues.SingleTestValue;
 import io.github.bjornvdlaan.testvalues.TestValueConfiguration;
 
 import java.util.function.IntPredicate;
 import java.util.stream.Collectors;
 
-public class TestString implements PrimitiveTestValue<String> {
+public final class TestString implements SingleTestValue<String> {
     private Mode mode = Mode.ALL;
     private int size = 5;
 
-    private TestString() {
+    TestString() {
     }
 
-    public static TestString create() {
+    static TestString create() {
         return new TestString();
     }
 

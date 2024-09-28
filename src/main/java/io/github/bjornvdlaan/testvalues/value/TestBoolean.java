@@ -1,9 +1,9 @@
-package io.github.bjornvdlaan.testvalues.primitives;
+package io.github.bjornvdlaan.testvalues.value;
 
-import io.github.bjornvdlaan.testvalues.PrimitiveTestValue;
+import io.github.bjornvdlaan.testvalues.SingleTestValue;
 import io.github.bjornvdlaan.testvalues.TestValueConfiguration;
 
-public class TestBoolean implements PrimitiveTestValue<Boolean> {
+public class TestBoolean implements SingleTestValue<Boolean> {
     private float chanceOfTrue = 0.5f;
 
     TestBoolean() {

@@ -1,22 +1,18 @@
-package io.github.bjornvdlaan.testvalues.collections;
+package io.github.bjornvdlaan.testvalues.collection;
 
 import io.github.bjornvdlaan.testvalues.CollectionTestValue;
 import io.github.bjornvdlaan.testvalues.TestValue;
-import io.github.bjornvdlaan.testvalues.primitives.TestPrimitives;
+import io.github.bjornvdlaan.testvalues.value.TestValues;
 
 import java.util.List;
 import java.util.stream.IntStream;
 
 public class TestList<E> implements CollectionTestValue<List<E>, E> {
     private final TestValue<E> elementValue;
-    private int size = TestPrimitives.integerBetween(1, 10).get();
+    private int size = TestValues.integerBetween(1, 10).get();
 
-    private TestList(TestValue<E> elementValue) {
+    TestList(TestValue<E> elementValue) {
         this.elementValue = elementValue;
-    }
-
-    public static <E> TestList<E> of(TestValue<E> elementTestValue) {
-        return new TestList<>(elementTestValue);
     }
 
     @Override

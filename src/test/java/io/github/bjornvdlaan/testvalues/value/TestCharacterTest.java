@@ -1,4 +1,4 @@
-package io.github.bjornvdlaan.testvalues.primitives;
+package io.github.bjornvdlaan.testvalues.value;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,9 +1,9 @@
-package io.github.bjornvdlaan.testvalues.primitives;
+package io.github.bjornvdlaan.testvalues.value;
 
 import io.github.bjornvdlaan.testvalues.TestValue;
 
-public class TestPrimitives {
-    private TestPrimitives() {
+public class TestValues {
+    private TestValues() {
         throw new IllegalArgumentException();
     }
 
@@ -29,5 +29,9 @@ public class TestPrimitives {
 
     public static TestValue<Integer> integerBetween(int lower, int upper) {
         return new TestInteger().between(lower, upper);
+    }
+
+    public static TestString string() {
+        return new TestString();
     }
 }

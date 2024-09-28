@@ -2,7 +2,7 @@
 We put great effort into our unit tests, aiming to test as much functionality and edge cases as we can think of.
 But we typically don't spend as much effort on the values we test with.
 Our user is called John Doe, and he surfs to www.example.com. His phone number is 123456, and that is 
-also his apartment number too. Strings, integers and other data types can have a practically infinite number 
+also his apartment number too. Strings, integers and other data types have a huge number 
 of possible values. So why do we keep using the same values?
 
 ```java
@@ -11,7 +11,7 @@ public class MealOrderServiceTest {
     void testMealOrderCanBePlaced() {
         // given
         Meal tomatoSoup = new Meal("Tomato Soup", 100);
-        Person person = new Person("John Doe", "john@example.com");
+        Person person = new Person("John", "Doe");
 
         // when
         MealOrderService service = new MealOrderService();
@@ -32,8 +32,11 @@ public class MealOrderServiceTest {
     @Test
     void testMealOrderCanBePlaced() {
         // given
-        Meal tomatoSoup = new Meal(TestString.getValue(), TestInteger.with().between(10, 54));
-        Person person = new Person(TestString.with().onlyAlphabetic, TestString.with().emailAddress());
+        Meal tomatoSoup = new Meal(TestValues.string().get(), TestValues.integerBetween(10, 54).get());
+        Person person = new Person(
+                TestValues.string().onlyAlphabetic().get(),
+                TestValues.integerBetween(18, 102).get()
+        );
 
         // when
         MealOrderService service = new MealOrderService();
@@ -57,23 +60,24 @@ public class MealOrderServiceTest {
         // Compose a Person test value from String and Integer.
         TestValue<Person> personTestValue =
                 TestValueComposer.compose(
-                        TestString.with().onlyAlphabetic,
-                        TestInteger.with().between(18, 102),
+                        TestValues.string().onlyAlphabetic(),
+                        TestValues.integerBetween(18, 102),
                         (name, age) -> new Person(name.get() + " " + name.get(), age.get())
                 );
 
         // Then compose a List of Person test value from the Person test value.
-        TestValue<List<Person>> personListTestValue = TestList.of(personTestValue).ofSize(5);
+        TestValue<List<Person>> personListTestValue = TestCollections.listOf(personTestValue).ofSize(5);
 
         // Also compose a Group test value using List of Person and String.
         TestValue<Group> groupTestValue =
                 TestValueComposer.compose(
-                        TestString.with().onlyAlphabetic,
+                        TestValues.string().onlyAlphanumeric(),
                         personListTestValue,
                         (groupName, members) -> new Group(groupName.get(), members.get())
                 );
-        
-        return groupTestValue;
+
+        // Create Group objects to be used in your tests
+        return groupTestValue.get();
     }
 }
 ```

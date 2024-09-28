@@ -1,11 +1,11 @@
-package io.github.bjornvdlaan.testvalues.primitives;
+package io.github.bjornvdlaan.testvalues.value;
 
-import io.github.bjornvdlaan.testvalues.PrimitiveTestValue;
+import io.github.bjornvdlaan.testvalues.SingleTestValue;
 import io.github.bjornvdlaan.testvalues.TestValueConfiguration;
 
 import java.nio.charset.StandardCharsets;
 
-public class TestCharacter implements PrimitiveTestValue<Character> {
+public class TestCharacter implements SingleTestValue<Character> {
     private CharacterMode mode = CharacterMode.ALL;
 
     TestCharacter() {

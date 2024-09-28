@@ -1,7 +1,7 @@
 package io.github.bjornvdlaan.testvalues.composer;
 
 import io.github.bjornvdlaan.testvalues.TestValue;
-import io.github.bjornvdlaan.testvalues.primitives.TestPrimitives;
+import io.github.bjornvdlaan.testvalues.value.TestValues;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -11,8 +11,8 @@ public class TestValueComposerTest {
     void testComposeTwoTestValues() {
         TestValue<DollarAmount> dollarTestValue =
                 TestValueComposer.compose(
-                        TestPrimitives.integerBetween(0, 10),
-                        TestPrimitives.integerBetween(2, 12),
+                        TestValues.integerBetween(0, 10),
+                        TestValues.integerBetween(2, 12),
                         (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
                 );
 
@@ -29,14 +29,14 @@ public class TestValueComposerTest {
     void testComposeMultiLevelTestValue() {
         TestValue<DollarAmount> firstDollarTestValue =
                 TestValueComposer.compose(
-                        TestPrimitives.integer(),
-                        TestPrimitives.integer(),
+                        TestValues.integer(),
+                        TestValues.integer(),
                         (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
                 );
         TestValue<DollarAmount> secondDollarTestValue =
                 TestValueComposer.compose(
-                        TestPrimitives.integer(),
-                        TestPrimitives.integer(),
+                        TestValues.integer(),
+                        TestValues.integer(),
                         (a, b) -> new DollarAmount(b.get(), a.get())
                 );
 

@@ -1,9 +1,9 @@
-package io.github.bjornvdlaan.testvalues.primitives;
+package io.github.bjornvdlaan.testvalues.value;
 
-import io.github.bjornvdlaan.testvalues.PrimitiveTestValue;
+import io.github.bjornvdlaan.testvalues.SingleTestValue;
 import io.github.bjornvdlaan.testvalues.TestValueConfiguration;
 
-final class TestInteger implements PrimitiveTestValue<Integer> {
+final class TestInteger implements SingleTestValue<Integer> {
     private int lowerBound = Integer.MIN_VALUE;
     private int upperBound = Integer.MAX_VALUE;
 
