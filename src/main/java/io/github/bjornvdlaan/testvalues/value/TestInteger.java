@@ -21,7 +21,8 @@ final class TestInteger implements SingleTestValue<Integer> {
             this.upperBound = upperBound;
             return this;
         } else {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Lower bound %d must be lower than upper bound %d"
+                    .formatted(lowerBound, upperBound));
         }
     }
 }

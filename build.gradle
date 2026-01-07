@@ -2,8 +2,8 @@ plugins {
     id 'java'
 }
 
-group = 'io.github.bjornvdlaan.testvalues'
-version = '1.0-SNAPSHOT'
+group = 'io.github.bjornvdlaan'
+version = '0.0.1-SNAPSHOT'
 
 repositories {
     mavenCentral()
