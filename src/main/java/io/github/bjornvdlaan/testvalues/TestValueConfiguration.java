@@ -14,11 +14,6 @@ public class TestValueConfiguration {
         return CONFIGURATION;
     }
 
-    public TestValueConfiguration withSourceOfRandomness(RandomGenerator sourceOfRandomness) {
-        setSourceOfRandomness(sourceOfRandomness);
-        return this;
-    }
-
     public void setSourceOfRandomness(RandomGenerator sourceOfRandomness) {
         this.sourceOfRandomness = sourceOfRandomness;
     }

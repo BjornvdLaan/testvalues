@@ -13,7 +13,7 @@ public class TestValueComposerTest {
                 TestValueComposer.compose(
                         TestValues.integerBetween(0, 10),
                         TestValues.integerBetween(2, 12),
-                        (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
+                        (a, b) -> new DollarAmount(a + b, b + a)
                 );
 
         DollarAmount firstAmount = dollarTestValue.get();
@@ -31,18 +31,18 @@ public class TestValueComposerTest {
                 TestValueComposer.compose(
                         TestValues.integer(),
                         TestValues.integer(),
-                        (a, b) -> new DollarAmount(a.get() + b.get(), b.get() + a.get())
+                        (a, b) -> new DollarAmount(a + b, b + a)
                 );
         TestValue<DollarAmount> secondDollarTestValue =
                 TestValueComposer.compose(
                         TestValues.integer(),
                         TestValues.integer(),
-                        (a, b) -> new DollarAmount(b.get(), a.get())
+                        (a, b) -> new DollarAmount(b, a)
                 );
 
         TestValue<SuperDollar> superDollarTestValue =
                 TestValueComposer.compose(firstDollarTestValue, secondDollarTestValue,
-                        (a, b) -> new SuperDollar(a.get(), b.get())
+                        (a, b) -> new SuperDollar(a, b)
                 );
 
         SuperDollar firstSuperDollar = superDollarTestValue.get();

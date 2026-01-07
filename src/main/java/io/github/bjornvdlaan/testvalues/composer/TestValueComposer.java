@@ -6,10 +6,11 @@ import java.util.function.BiFunction;
 
 public final class TestValueComposer {
     private TestValueComposer() {
-        throw new IllegalArgumentException();
+        throw new IllegalArgumentException("This constructor is private. Use the static factory methods instead.");
     }
 
-    public static <A extends TestValue<?>, B extends TestValue<?>, R> TestValue<R> compose(A a, B b, BiFunction<A, B, R> composeFunction) {
-        return new ComposedTestValue<>(() -> composeFunction.apply(a, b));
+    // TODO: Does not work properly yet because of invariance. SingleTestValue<A> is not a subclass of TestValue<A>.
+    public static <A, B, R> TestValue<R> compose(TestValue<A> a, TestValue<B> b, BiFunction<A, B, R> composeFunction) {
+        return new ComposedTestValue<>(() -> composeFunction.apply(a.get(), b.get()));
     }
 }

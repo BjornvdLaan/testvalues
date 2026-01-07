@@ -1,7 +1,6 @@
 package io.github.bjornvdlaan.testvalues.examples;
 
 import io.github.bjornvdlaan.testvalues.SingleTestValue;
-import io.github.bjornvdlaan.testvalues.TestValue;
 import io.github.bjornvdlaan.testvalues.collection.TestCollections;
 import io.github.bjornvdlaan.testvalues.composer.TestValueComposer;
 import io.github.bjornvdlaan.testvalues.value.TestValues;
@@ -29,7 +28,7 @@ final class ReusableDomainObjectTest {
         public static TestMeal veryFancyMeal() {
                 return new TestMeal(45, Integer.MAX_VALUE);
             }
-        }
+    }
 
     @Test
     void test_reusable_meal_value() {
@@ -52,7 +51,7 @@ final class ReusableDomainObjectTest {
     void test_reusable_meal_value_with_composer() {
         Meal combinedMeal = TestValueComposer.compose(
                 TestMeal.dailyDish(), TestMeal.dailyDish(),
-                (a, b) -> new Meal("Melange of %s and %s".formatted(a.get().name, b.get().name()), a.maximumPrice() + b.maximumPrice())
+                (a, b) -> new Meal("Melange of %s and %s".formatted(a.name(), b.name()), a.price() + b.price())
         ).get();
 
         assertThat(combinedMeal.price()).isGreaterThan(5);

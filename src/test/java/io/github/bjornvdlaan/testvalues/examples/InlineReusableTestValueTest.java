@@ -35,7 +35,7 @@ public class InlineReusableTestValueTest {
                 TestValueComposer.compose(
                         TestValues.string().onlyAlphabetic(),
                         TestValues.integerBetween(18, 102),
-                        (name, age) -> new Person(name.get() + " " + name.get(), age.get())
+                        (name, age) -> new Person(name + " " + name, age)
                 );
 
         // Then compose a List of Person test value from the Person test value.
@@ -46,7 +46,7 @@ public class InlineReusableTestValueTest {
                 TestValueComposer.compose(
                         TestValues.string().onlyAlphanumeric(),
                         personListTestValue,
-                        (groupName, members) -> new Group(groupName.get(), members.get())
+                        (groupName, members) -> new Group(groupName, members)
                 );
 
         // Create Group objects to be used in your tests
