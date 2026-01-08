@@ -5,13 +5,7 @@ But we rarely put the same effort into the *values* we test with.
 
 Our user is always called John Doe.  
 He always visits www.example.com.  
-His phone number is 123456, and somehow that is also his apartment number.
-
-Strings, integers, and other data types have an enormous range of possible values.
-Yet our tests almost always use the same small, familiar set.
-If we only ever test with one combination of values, how confident can we be that our code works for *all* inputs?
-
-**TestValues helps you decouple your tests from fixed test data**, making your test suite more robust, expressive, and resistant to hidden assumptions.
+His phone number is 123456, and somehow that is also his apartment number. Check out this unit test:
 
 ```java
 public class MealOrderServiceTest {
@@ -31,7 +25,12 @@ public class MealOrderServiceTest {
 }
 ```
 
-**TestValues** is a testing utility that gives you new values on every test run. It replaces concrete values in your tests.
+Strings, integers, and other data types have an enormous range of possible values.
+Yet our tests almost always use the same small, familiar set.
+If we only ever test with one combination of values, how confident can we be that our code works for *all* inputs?
+
+**TestValues helps you decouple your tests from fixed test data**, making your test suite more robust, expressive, and resistant to hidden assumptions. 
+This testing utility gives you new values on every test run, replacing concrete values in your tests.
 Instead of picking specific inputs, you define constraints and TestValues produces a valid instance.
 Randomized values apply gentle evolutionary pressure. Each test run slightly changes the environment and helps reveal hidden assumptions.
 This decouples your tests from concrete values and makes both your test suite and production code more robust.
@@ -59,7 +58,7 @@ public class MealOrderServiceTest {
 }
 ```
 
-The TestValues library provides the primary data types out of the box.
+TestValues provides the primary data types and common collections out of the box.
 You can create test values for your own classes by composing existing ones. 
 Think of it as lego bricks for test data.
 
