@@ -1,9 +1,9 @@
 package io.github.bjornvdlaan.testvalues.examples;
 
-import io.github.bjornvdlaan.testvalues.SingleTestValue;
-import io.github.bjornvdlaan.testvalues.composer.TestValueComposer;
-import io.github.bjornvdlaan.testvalues.value.TestValues;
+import io.github.bjornvdlaan.testvalues.TestValues;
 import org.junit.jupiter.api.Test;
+
+import java.util.function.Supplier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -35,11 +35,8 @@ public class ReadmeExampleTest {
     @Test
     void testMealOrderCanBePlaced() {
         // given
-        Meal tomatoSoup = new Meal(TestValues.string().get(), TestValues.integerBetween(10, 54).get());
-        Person person = new Person(
-                TestValues.string().onlyAlphabetic().get(),
-                TestValues.integerBetween(18, 102).get()
-        );
+        Meal tomatoSoup = new Meal(TestValues.anyString(), TestValues.anyInt(10, 54));
+        Person person = new Person(TestValues.anyString(), TestValues.anyInt(18, 102));
 
         // when
         MealOrderService service = new MealOrderService();
@@ -49,33 +46,19 @@ public class ReadmeExampleTest {
         assertThat(order.isPlaced()).isTrue();
     }
 
-    private static class MealTestValue implements SingleTestValue<Meal> {
-        @Override
-        public Meal get() {
-            return new Meal(
-                    TestValues.string().get(),
-                    TestValues.integerBetween(10, 54).get()
-            );
-        }
-    }
+    private static final Supplier<Meal> mealSupplier = () ->
+            new Meal(TestValues.anyString(), TestValues.anyInt(10, 54));
 
-    private static class PersonTestValue implements SingleTestValue<Person> {
-        @Override
-        public Person get() {
-            return new Person(
-                    TestValues.string().onlyAlphabetic().get(),
-                    TestValues.integerBetween(18, 102).get()
-            );
-        }
-    }
+    private static final Supplier<Person> personSupplier = () ->
+            new Person(TestValues.anyString(), TestValues.anyInt(18, 102));
 
     @Test
     void testMealOrderCanBePlaced_testValueAsClass() {
         // given
-        Meal starter = new MealTestValue().get();
-        Meal main = new MealTestValue().get();
-        Meal dessert = new MealTestValue().get();
-        Person person = new PersonTestValue().get();
+        Meal starter = mealSupplier.get();
+        Meal main = mealSupplier.get();
+        Meal dessert = mealSupplier.get();
+        Person person = personSupplier.get();
 
         // when
         MealOrderService service = new MealOrderService();

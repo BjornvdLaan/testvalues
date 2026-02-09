@@ -1,23 +1,19 @@
 package io.github.bjornvdlaan.testvalues.examples;
 
-import io.github.bjornvdlaan.testvalues.TestValue;
-import io.github.bjornvdlaan.testvalues.collection.TestCollections;
-import io.github.bjornvdlaan.testvalues.composer.TestValueComposer;
-import io.github.bjornvdlaan.testvalues.value.TestValues;
+import io.github.bjornvdlaan.testvalues.TestValues;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class InlineReusableTestValueTest {
     @Test
     void test_inline_reusable_email() {
-        TestValue<String> testEmails = () ->
-                TestValues.string().onlyAlphanumeric().size(15).get()
-                        + "@"+ TestValues.string().onlyAlphabetic().size(8).get()
-                        + "." + TestValues.string().onlyAlphabetic().size(2).get();
+        Supplier<String> testEmails = TestValues::anyEmail;
 
         Pattern validEmailAddressRegex =
                 Pattern.compile("^[A-Z0-9]+@[A-Z0-9]+\\.[A-Z]{2,6}$", Pattern.CASE_INSENSITIVE);
@@ -30,27 +26,20 @@ public class InlineReusableTestValueTest {
 
     @Test
     void test_create_group() {
-        // Compose a Person test value from String and Integer.
-        TestValue<Person> personTestValue =
-                TestValueComposer.compose(
-                        TestValues.string().onlyAlphabetic(),
-                        TestValues.integerBetween(18, 102),
-                        (name, age) -> new Person(name + " " + name, age)
-                );
+        // Compose a Person supplier from convenience methods.
+        Supplier<Person> personSupplier = () ->
+                new Person(TestValues.anyString(8) + " " + TestValues.anyString(8),
+                        TestValues.anyInt(18, 102));
 
-        // Then compose a List of Person test value from the Person test value.
-        TestValue<List<Person>> personListTestValue = TestCollections.listOf(personTestValue).ofSize(5);
+        // Generate a list of Person objects.
+        List<Person> members = Stream.generate(personSupplier).limit(5).toList();
 
-        // Also compose a Group test value using List of Person and String.
-        TestValue<Group> groupTestValue =
-                TestValueComposer.compose(
-                        TestValues.string().onlyAlphanumeric(),
-                        personListTestValue,
-                        (groupName, members) -> new Group(groupName, members)
-                );
+        // Compose a Group supplier using Person list and String.
+        Supplier<Group> groupSupplier = () ->
+                new Group(TestValues.anyString(10), Stream.generate(personSupplier).limit(5).toList());
 
         // Create Group objects to be used in your tests
-        Group group = groupTestValue.get();
+        Group group = groupSupplier.get();
 
         assertThat(group.members()).hasSize(5);
     }

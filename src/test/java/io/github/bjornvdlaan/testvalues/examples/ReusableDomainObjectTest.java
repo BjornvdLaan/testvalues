@@ -1,24 +1,23 @@
 package io.github.bjornvdlaan.testvalues.examples;
 
-import io.github.bjornvdlaan.testvalues.SingleTestValue;
-import io.github.bjornvdlaan.testvalues.collection.TestCollections;
-import io.github.bjornvdlaan.testvalues.composer.TestValueComposer;
-import io.github.bjornvdlaan.testvalues.value.TestValues;
+import io.github.bjornvdlaan.testvalues.TestValues;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 final class ReusableDomainObjectTest {
     private record Meal(String name, int price) {}
 
-    private record TestMeal(int minimumPrice, int maximumPrice) implements SingleTestValue<Meal> {
+    private record TestMeal(int minimumPrice, int maximumPrice) implements Supplier<Meal> {
         @Override
         public Meal get() {
             return new Meal(
-                    TestValues.string().onlyAlphabetic().get(),
-                    TestValues.integerBetween(minimumPrice, maximumPrice).get());
+                    TestValues.anyString(),
+                    TestValues.anyInt(minimumPrice, maximumPrice));
         }
 
         public static TestMeal dailyDish() {
@@ -26,8 +25,8 @@ final class ReusableDomainObjectTest {
         }
 
         public static TestMeal veryFancyMeal() {
-                return new TestMeal(45, Integer.MAX_VALUE);
-            }
+            return new TestMeal(45, Integer.MAX_VALUE);
+        }
     }
 
     @Test
@@ -42,17 +41,18 @@ final class ReusableDomainObjectTest {
 
     @Test
     void test_reusable_meal_value_list() {
-        List<Meal> threeCourseDinner = TestCollections.listOf(TestMeal.dailyDish()).ofSize(3).get();
+        List<Meal> threeCourseDinner = Stream.generate(TestMeal.dailyDish()).limit(3).toList();
 
         assertThat(threeCourseDinner).hasSize(3);
     }
 
     @Test
     void test_reusable_meal_value_with_composer() {
-        Meal combinedMeal = TestValueComposer.compose(
-                TestMeal.dailyDish(), TestMeal.dailyDish(),
-                (a, b) -> new Meal("Melange of %s and %s".formatted(a.name(), b.name()), a.price() + b.price())
-        ).get();
+        Supplier<Meal> dailyDish = TestMeal.dailyDish();
+        Meal combinedMeal = new Meal(
+                "Melange of %s and %s".formatted(dailyDish.get().name(), dailyDish.get().name()),
+                dailyDish.get().price() + dailyDish.get().price()
+        );
 
         assertThat(combinedMeal.price()).isGreaterThan(5);
     }
