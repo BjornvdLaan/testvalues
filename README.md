@@ -5,13 +5,7 @@ But we rarely put the same effort into the *values* we test with.
 
 Our user is always called John Doe.  
 He always visits www.example.com.  
-His phone number is 123456, and somehow that is also his apartment number.
-
-Strings, integers, and other data types have an enormous range of possible values.
-Yet our tests almost always use the same small, familiar set.
-If we only ever test with one combination of values, how confident can we be that our code works for *all* inputs?
-
-**TestValues helps you decouple your tests from fixed test data**, making your test suite more robust, expressive, and resistant to hidden assumptions.
+His phone number is 123456, and somehow that is also his apartment number. Check out this unit test:
 
 ## The Problem
 ```java
@@ -39,7 +33,7 @@ What if the meal name is empty? What if the price is negative? What if the perso
 
 **TestValues** is a testing utility that generates different values on every test run.
 Instead of picking specific inputs, you define constraints and TestValues produces valid instances.
-This applies gentle evolutionary pressure to your tests—each run slightly changes the environment and helps reveal hidden assumptions.
+This applies gentle evolutionary pressure to your tests, each run slightly changes the environment and helps reveal hidden assumptions.
 Your tests are decoupled from concrete values, making both your test suite and production code more robust.
 
 ```java
@@ -319,10 +313,3 @@ By allowing values to change between test runs, TestValues encourages you to wri
 testImplementation 'io.github.bjornvdlaan:testvalues:<version>'
 ```
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-[Your License Here]
