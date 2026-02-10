@@ -6,7 +6,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import static io.github.bjornvdlaan.testvalues.TestNumber.anyInt;
 
-class TestString {
+public class TestString {
     private static final Random random = ThreadLocalRandom.current();
 
     public static StringConstraints stringWith() {

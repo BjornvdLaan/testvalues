@@ -1,6 +1,6 @@
 package io.github.bjornvdlaan.testvalues;
 
-class TestNumber {
+public class TestNumber {
     public static int anyInt() {
         return RandomSource.INSTANCE.nextInt();
     }

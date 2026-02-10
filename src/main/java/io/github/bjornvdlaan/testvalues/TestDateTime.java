@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
-class TestDateTime {
+public class TestDateTime {
     public static LocalDate anyLocalDate() {
         return anyLocalDate(LocalDate.of(1970, 1, 1), LocalDate.of(2030, 12, 31));
     }
