@@ -1,13 +1,14 @@
-# TestValues: stop bugging John Doe!
+# TestValues: Stop bugging John Doe!
 
 We put a lot of effort into our unit tests. We cover functionality, edge cases, and failure modes.
 But we rarely put the same effort into the *values* we test with.
 
 Our user is always called John Doe.  
 He always visits www.example.com.  
-His phone number is 123456, and somehow that is also his apartment number. Check out this unit test:
+His phone number is 123456, and somehow that is also his apartment number.
+Strings, integers and other data types have a huge number of possible values. So why do we keep using the same values?
+Check out this unit test:
 
-## The Problem
 ```java
 public class MealOrderServiceTest {
     @Test
@@ -28,8 +29,9 @@ public class MealOrderServiceTest {
 
 This test only proves the code works for one specific person ordering one specific meal.
 What if the meal name is empty? What if the price is negative? What if the person's age is 100?
-
-## The Solution
+Strings, integers, and other data types have an enormous range of possible values.
+Yet our tests almost always use the same small, familiar set.
+If we only ever test with one combination of values, how confident can we be that our code works for *all* inputs?
 
 **TestValues** is a testing utility that generates different values on every test run.
 Instead of picking specific inputs, you define constraints and TestValues produces valid instances.
