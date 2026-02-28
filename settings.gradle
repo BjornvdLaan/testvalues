@@ -4,8 +4,8 @@ plugins {
 
 nmcpSettings {
     centralPortal {
-        username = providers.gradleProperty('centralPortalUsername')
-        password = providers.gradleProperty('centralPortalPassword')
+        username = providers.gradleProperty('centralPortalUsername').getOrNull()
+        password = providers.gradleProperty('centralPortalPassword').getOrNull()
         publishingType = 'USER_MANAGED'
     }
 }
