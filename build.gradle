@@ -1,9 +1,12 @@
 plugins {
     id 'java'
+    id 'maven-publish'
+    id 'signing'
+    id 'com.gradleup.nmcp' version '0.0.9'
 }
 
 group = 'io.github.bjornvdlaan'
-version = '0.0.1-SNAPSHOT'
+version = '0.1.0'
 
 repositories {
     mavenCentral()
@@ -17,4 +20,60 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+
+            pom {
+                name = 'TestValues'
+                description = 'A testing utility that generates randomised values on every test run, making your tests more robust.'
+                url = 'https://github.com/BjornvdLaan/testvalues'
+
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+
+                developers {
+                    developer {
+                        id = 'BjornvdLaan'
+                        name = 'Bjorn van der Laan'
+                    }
+                }
+
+                scm {
+                    connection = 'scm:git:git://github.com/BjornvdLaan/testvalues.git'
+                    developerConnection = 'scm:git:ssh://github.com/BjornvdLaan/testvalues.git'
+                    url = 'https://github.com/BjornvdLaan/testvalues'
+                }
+            }
+        }
+    }
+}
+
+signing {
+    def signingKey = findProperty('signingKey')
+    def signingPassword = findProperty('signingPassword')
+    if (signingKey) {
+        useInMemoryPgpKeys(signingKey, signingPassword)
+        sign publishing.publications.mavenJava
+    }
+}
+
+nmcp {
+    publishAllPublicationsToCentralPortal {
+        username = findProperty('centralPortalUsername')
+        password = findProperty('centralPortalPassword')
+        publishingType = 'USER_MANAGED'
+    }
 }
