@@ -311,7 +311,19 @@ By allowing values to change between test runs, TestValues encourages you to wri
 **If a test fails with certain random values, that's valuable feedback!** It reveals an edge case your code doesn't handle, or an assumption in your test that shouldn't be there.
 
 ## Installation
+
+**Gradle**
 ```gradle
 testImplementation 'io.github.bjornvdlaan:testvalues:<version>'
+```
+
+**Maven**
+```xml
+<dependency>
+    <groupId>io.github.bjornvdlaan</groupId>
+    <artifactId>testvalues</artifactId>
+    <version>VERSION</version>
+    <scope>test</scope>
+</dependency>
 ```
 
