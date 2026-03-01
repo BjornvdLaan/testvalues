@@ -61,8 +61,19 @@ By using new values on every test run, we prove that this functionality works fo
 
 ## Installation
 
+**Gradle**
 ```gradle
 testImplementation 'io.github.bjornvdlaan:testvalues:0.1.1'
+```
+
+**Maven**
+```xml
+<dependency>
+    <groupId>io.github.bjornvdlaan</groupId>
+    <artifactId>testvalues</artifactId>
+    <version>0.1.1</version>
+    <scope>test</scope>
+</dependency>
 ```
 
 ---
