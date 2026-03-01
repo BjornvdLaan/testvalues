@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'maven-publish'
     id 'signing'
-    id 'com.gradleup.nmcp' version '1.4.4'
+    id 'com.gradleup.nmcp'
 }
 
 group = 'io.github.bjornvdlaan'
