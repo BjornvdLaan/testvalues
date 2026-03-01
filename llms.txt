@@ -1,0 +1,304 @@
+# testvalues
+
+A Java library that generates randomised test values on every run, making unit tests more robust by avoiding hardcoded fixtures.
+
+- Repository: https://github.com/BjornvdLaan/testvalues
+- Maven Central: `io.github.bjornvdlaan:testvalues:0.1.0`
+- Java 17+, no runtime dependencies
+
+## Gradle dependency
+
+```groovy
+testImplementation 'io.github.bjornvdlaan:testvalues:0.1.0'
+```
+
+## Maven dependency
+
+```xml
+<dependency>
+  <groupId>io.github.bjornvdlaan</groupId>
+  <artifactId>testvalues</artifactId>
+  <version>0.1.0</version>
+  <scope>test</scope>
+</dependency>
+```
+
+---
+
+## Core concepts
+
+### Static helpers (no setup required)
+
+Use `TestValues`, `TestString`, `TestNumber`, `TestDateTime`, `TestBoolean`, and `TestEnum` directly.
+These work out of the box for Java primitives, strings, dates, UUIDs, enums, and standard collections.
+
+### Custom contexts
+
+Register generators for your domain types and use `context.anyOf(MyType.class)`.
+Contexts support hierarchical inheritance: a child context delegates to its parent for unregistered types.
+
+---
+
+## TestValues — entry point
+
+```java
+import io.github.bjornvdlaan.testvalues.TestValues;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestValues.anyOf(Class<T>)` | `T` | Random value of a built-in type |
+| `TestValues.anyOf(T... options)` | `T` | Random pick from supplied values |
+| `TestValues.anyNullableOf(Class<T>)` | `T` or `null` | 10% chance of null |
+| `TestValues.anyNullableOf(Class<T>, double)` | `T` or `null` | Custom null probability [0.0, 1.0] |
+| `TestValues.anyString()` | `String` | Random 10-char alphanumeric string |
+| `TestValues.anyString(int)` | `String` | Random alphanumeric string of exact length |
+| `TestValues.anyEmail()` | `String` | Random email (e.g. `abc12345@randomdomain.com`) |
+| `TestValues.anyInt()` | `int` | Random int across full range |
+| `TestValues.anyInt(int min, int max)` | `int` | Random int in [min, max) |
+| `TestValues.anyLong()` | `long` | Random long across full range |
+| `TestValues.anyDouble()` | `double` | Random double in [0.0, 1.0) |
+| `TestValues.anyBoolean()` | `boolean` | Random true/false |
+| `TestValues.anyEnum(Class<T>)` | `T` | Random enum constant |
+| `TestValues.anyLocalDate()` | `LocalDate` | Random date between 1970 and 2030 |
+| `TestValues.anyFrom(Collection<T>)` | `T` | Random element from a collection |
+| `TestValues.builderWithDefaults()` | `TestValuesContextBuilder` | Builder pre-loaded with built-in generators |
+
+---
+
+## TestString
+
+```java
+import io.github.bjornvdlaan.testvalues.TestString;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestString.stringWith()` | `StringConstraints` | Fluent builder for custom strings |
+| `TestString.anyString(int)` | `String` | Alphanumeric string of exact length |
+| `TestString.anyEmail()` | `String` | Random email address |
+| `TestString.anyDomain()` | `String` | Random domain (e.g. `abcdef.com`) |
+| `TestString.anyUrl()` | `String` | Random HTTPS URL |
+| `TestString.anyPhoneNumber()` | `String` | Random phone in `+NNN-NNN-NNN-NNNN` format |
+| `TestString.anyIpAddress()` | `String` | Random IPv4 address |
+| `TestString.anyUuid()` | `String` | Random UUID string |
+
+### StringConstraints (fluent builder)
+
+```java
+String name = TestString.stringWith()
+    .minLength(3)
+    .maxLength(20)
+    .alphanumeric()   // or .numeric()
+    .prefix("usr-")
+    .suffix("-end")
+    .get();
+```
+
+| Method | Description |
+|--------|-------------|
+| `.minLength(int)` | Minimum character count (inclusive) |
+| `.maxLength(int)` | Maximum character count (inclusive) |
+| `.exactLength(int)` | Fix length to exact value |
+| `.prefix(String)` | Prepend a fixed string |
+| `.suffix(String)` | Append a fixed string |
+| `.alphanumeric()` | A–Z, a–z, 0–9 (default) |
+| `.numeric()` | Digits only |
+| `.get()` | Build and return the string |
+
+---
+
+## TestNumber
+
+```java
+import io.github.bjornvdlaan.testvalues.TestNumber;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestNumber.anyInt()` | `int` | Random int across full range |
+| `TestNumber.anyInt(int bound)` | `int` | Random int in [0, bound) |
+| `TestNumber.anyInt(int min, int max)` | `int` | Random int in [min, max) |
+| `TestNumber.anyPositiveInt()` | `int` | Random int >= 1 |
+| `TestNumber.anyPositiveInt(int max)` | `int` | Random int in [1, max) |
+| `TestNumber.anyLong()` | `long` | Random long across full range |
+| `TestNumber.anyLong(long bound)` | `long` | Random long in [0, bound) |
+| `TestNumber.anyLong(long min, long max)` | `long` | Random long in [min, max) |
+| `TestNumber.anyPositiveLong()` | `long` | Random long >= 0 |
+| `TestNumber.anyDouble()` | `double` | Random double in [0.0, 1.0) |
+| `TestNumber.anyDouble(double min, double max)` | `double` | Random double in [min, max) |
+| `TestNumber.anyFloat()` | `float` | Random float in [0.0, 1.0) |
+| `TestNumber.anyFloat(float min, float max)` | `float` | Random float in [min, max) |
+
+---
+
+## TestBoolean
+
+```java
+import io.github.bjornvdlaan.testvalues.TestBoolean;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestBoolean.anyBoolean()` | `boolean` | 50/50 true or false |
+| `TestBoolean.anyBoolean(double probability)` | `boolean` | True with given probability [0.0, 1.0] |
+
+---
+
+## TestEnum
+
+```java
+import io.github.bjornvdlaan.testvalues.TestEnum;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestEnum.anyEnum(Class<T>)` | `T` | Random constant from any enum |
+
+---
+
+## TestDateTime
+
+```java
+import io.github.bjornvdlaan.testvalues.TestDateTime;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestDateTime.anyLocalDate()` | `LocalDate` | Random date in [1970-01-01, 2030-12-31] |
+| `TestDateTime.anyLocalDate(LocalDate min, LocalDate max)` | `LocalDate` | Random date in [min, max] |
+| `TestDateTime.anyPastLocalDate()` | `LocalDate` | Random date in [1970-01-01, today] |
+| `TestDateTime.anyFutureLocalDate()` | `LocalDate` | Random date in [today, 2030-12-31] |
+| `TestDateTime.anyLocalDateTime()` | `LocalDateTime` | Random datetime between 1970 and 2059 |
+| `TestDateTime.anyInstant()` | `Instant` | Random instant (from anyLocalDateTime) |
+
+---
+
+## TestCollection
+
+```java
+import io.github.bjornvdlaan.testvalues.TestCollection;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `TestCollection.anyListOf(int min, int max, Class<T>)` | `List<T>` | List with random size in [min, max] |
+
+---
+
+## TestValuesContext — custom type registration
+
+```java
+import io.github.bjornvdlaan.testvalues.TestValuesContext;
+```
+
+Create a context for domain-specific types:
+
+```java
+TestValuesContext ctx = TestValues.builderWithDefaults()
+    .register(Product.class, () -> new Product(
+        UUID.randomUUID().toString(),
+        TestString.anyString(10),
+        TestNumber.anyDouble(0.01, 999.99),
+        TestValues.anyEnum(Category.class),
+        TestNumber.anyInt(1, 100)
+    ))
+    .build();
+
+Product p = ctx.anyOf(Product.class);
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `ctx.anyOf(Class<T>)` | `T` | Generate value using registered generator |
+| `ctx.anyNullableOf(Class<T>, double)` | `T` or `null` | Nullable with given probability |
+| `ctx.anyCollectionOf(Class<C>, Class<T>, int, int)` | `C` | Random collection of elements |
+| `ctx.anyMapOf(int, Class<K>, Class<V>)` | `Map<K,V>` | Random map with unique keys |
+| `ctx.hasGenerator(Class<?>)` | `boolean` | Check if a generator is registered |
+| `ctx.register(Class<T>, Supplier<T>)` | `TestValuesContext` | Register/override a generator |
+| `ctx.unregister(Class<T>)` | `TestValuesContext` | Remove a generator |
+| `ctx.childBuilder()` | `TestValuesContextBuilder` | Create a child context builder |
+
+---
+
+## TestValuesContextBuilder
+
+```java
+import io.github.bjornvdlaan.testvalues.TestValuesContextBuilder;
+```
+
+| Method | Returns | Description |
+|--------|---------|-------------|
+| `builder.withParent(TestValuesContext)` | `TestValuesContextBuilder` | Set parent context for inheritance |
+| `builder.register(Class<T>, Supplier<T>)` | `TestValuesContextBuilder` | Register a generator |
+| `builder.registerCollectionFactory(Class<C>, Function<List<?>, C>)` | `TestValuesContextBuilder` | Register a collection factory |
+| `builder.build()` | `TestValuesContext` | Build the context |
+
+---
+
+## Patterns
+
+### Shared test context
+
+```java
+// TestContext.java (shared across all test classes)
+public class TestContext {
+    public static final TestValuesContext DEFAULT = TestValues.builderWithDefaults()
+        .register(Product.class, () -> new Product(...))
+        .register(Customer.class, () -> new Customer(...))
+        .build();
+}
+
+// In a test class
+Product p = TestContext.DEFAULT.anyOf(Product.class);
+```
+
+### Hierarchical contexts
+
+```java
+TestValuesContext base = TestValues.builderWithDefaults()
+    .register(Product.class, () -> new Product(...))
+    .build();
+
+TestValuesContext vip = base.childBuilder()
+    .register(Customer.class, () -> new Customer(...premiumEmail...))
+    .build();
+
+// vip.anyOf(Product.class) → uses base generator
+// vip.anyOf(Customer.class) → uses vip override
+```
+
+### Nullable fields
+
+```java
+String middleName = ctx.anyNullableOf(String.class, 0.5); // null 50% of the time
+```
+
+### Builder pattern with random defaults
+
+```java
+public class OrderTestBuilder {
+    private Customer customer = TestContext.DEFAULT.anyOf(Customer.class);
+    private OrderStatus status = OrderStatus.PENDING;
+
+    public static OrderTestBuilder anOrder() { return new OrderTestBuilder(); }
+    public OrderTestBuilder withCustomer(Customer c) { this.customer = c; return this; }
+    public OrderTestBuilder withStatus(OrderStatus s) { this.status = s; return this; }
+    public Order build() { return new Order(UUID.randomUUID().toString(), customer, status); }
+}
+
+// Usage
+Order shipped = OrderTestBuilder.anOrder().withStatus(OrderStatus.SHIPPED).build();
+```
+
+---
+
+## Built-in default generators
+
+The following types are available without any registration when using `TestValues.anyOf(Class)`
+or `TestValues.builderWithDefaults()`:
+
+`String`, `Integer`/`int`, `Long`/`long`, `Double`/`double`, `Float`/`float`,
+`Boolean`/`boolean`, `Character`/`char`, `Byte`/`byte`, `Short`/`short`,
+`UUID`, `LocalDate`, `LocalDateTime`, `Instant`,
+`List`, `ArrayList`, `Set`, `HashSet`
